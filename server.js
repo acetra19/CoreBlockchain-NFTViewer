@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
 const { handleRpcBody, ipcAvailable } = require('./rpc-upstream');
-const nftIpc = require('./nft-ipc');
+
 
 function loadEnvFile() {
   try {
@@ -26,6 +26,8 @@ function loadEnvFile() {
   }
 }
 loadEnvFile();
+// Ohne GOCORE_DATADIR (kein eigener Node) laufen die NFT-Abfragen über öffentlichen RPC.
+const nftIpc = (process.env.GOCORE_DATADIR || '').trim() ? require('./nft-ipc') : require('./nft-rpc');
 
 const ROOT = path.join(__dirname, 'public');
 const PORT = parseInt(process.env.NFT_VIEWER_PORT || '3470', 10);
