@@ -196,6 +196,7 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`NFT viewer http://127.0.0.1:${PORT} (proxy → ${UPSTREAM ? 'CORE_RPC_URL' : 'NOT SET'})`);
+const HOST = process.env.NFT_VIEWER_HOST || '127.0.0.1';
+server.listen(PORT, HOST, () => {
+  console.log(`NFT viewer http://${HOST}:${PORT} (proxy → ${UPSTREAM ? 'CORE_RPC_URL' : 'NOT SET'})`);
 });
